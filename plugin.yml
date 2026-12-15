@@ -1,0 +1,42 @@
+name: Report
+version: 1.0.0
+main: dev.ytgamerhps.report.ReportPlugin
+api-version: '1.21'
+author: YTgamerHPS
+description: Player reports with a full 2 minute replay (spectator view) for staff.
+softdepend: [LuckPerms, SkinsRestorer]
+commands:
+  report:
+    description: Report a player / staff commands
+    usage: /report <player> [reason]
+  reports:
+    description: Open the reports menu (staff)
+    usage: /reports
+permissions:
+  report.use:
+    description: Report players
+    default: true
+  report.gui:
+    description: Open /reports
+    default: false
+  report.replay:
+    description: Watch replays
+    default: false
+  report.delete:
+    description: /report delete
+    default: false
+  report.deny:
+    description: /report deny
+    default: false
+  report.allow:
+    description: /report allow
+    default: false
+  report.help:
+    description: /report help
+    default: false
+  report.reload:
+    description: /report reload
+    default: false
+  report.notify:
+    description: Get a message when a player is reported
+    default: false
