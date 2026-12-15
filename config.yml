@@ -1,0 +1,137 @@
+# =====================================================================
+#  Report plugin config         (after editing use: /report reload)
+#  Texts use MiniMessage: <red> <green> <gold> <bold> <gradient:#ff0000:#00ff00>...</gradient>
+#  Who can use the staff commands is set in access.yml
+# =====================================================================
+
+time-zone: "Asia/Kolkata"
+date-format: "dd MMM yyyy"
+time-format: "hh:mm:ss a"
+
+# false = even OPs need to be listed in access.yml (or have the permission)
+op-bypass: false
+
+# ---------------------------------------------------------------------
+#  Recording. Every player is recorded all the time, a copy is saved when somebody is reported.
+# ---------------------------------------------------------------------
+recording:
+  seconds: 120            # how long the replay is (120 = 2 minutes before the report)
+  interval-ticks: 1       # 1 = smoothest (20 frames/second), 2 = half the memory
+  record-events: true     # hits, damage, blocks, teleports shown while watching
+
+report:
+  cooldown-seconds: 30            # time between two reports of the same player
+  pair-cooldown-seconds: 300      # same reporter can report the same player only every 5 minutes
+  max-reason-length: 100
+  notify-staff: true
+  reset-status-on-new-report: true   # a new report puts the player back to "Under review"
+  nearby-radius: 48               # players this close to the suspect are also saved in the replay
+  nearby-max-players: 8
+
+storage:
+  retention-days: 0               # delete reports older than this many days (0 = keep forever)
+
+skin:
+  refresh-seconds: 30             # how often the saved skin of reported players is updated
+
+# ---------------------------------------------------------------------
+#  Replay
+# ---------------------------------------------------------------------
+replay:
+  default-speed: 1.0
+  skip-seconds: 5
+  on-end: PAUSE                   # PAUSE, LOOP or EXIT
+  glow-suspect: true
+  show-names: true
+  names:
+    suspect: "<red><bold>%player% <dark_gray>(Suspect)"
+    reporter: "<green>%player% <dark_gray>(Reporter)"
+    nearby: "<gray>%player%"
+  actionbar: "<gold><bold>REPLAY</bold> <gray>#%id% <white>%time% <dark_gray>| <yellow>%state% <gray>x%speed% <dark_gray>| <white>%focus% <dark_gray>| <aqua>%event%"
+  panel: "<dark_gray>[<gold>Replay<dark_gray>] <click:run_command:'/report replay pause'><yellow>[Pause]</yellow></click> <click:run_command:'/report replay resume'><green>[Play]</green></click> <click:run_command:'/report replay skip -5'><aqua>[-5s]</aqua></click> <click:run_command:'/report replay skip 5'><aqua>[+5s]</aqua></click> <click:run_command:'/report replay speed 0.5'><gray>[x0.5]</gray></click> <click:run_command:'/report replay speed 1'><gray>[x1]</gray></click> <click:run_command:'/report replay speed 2'><gray>[x2]</gray></click> <click:run_command:'/report replay pov'><light_purple>[POV]</light_purple></click> <click:run_command:'/report replay free'><light_purple>[Free]</light_purple></click> <click:run_command:'/report replay restart'><gold>[Restart]</gold></click> <click:run_command:'/report replay exit'><red>[Exit]</red></click>"
+
+# ---------------------------------------------------------------------
+#  Status texts
+# ---------------------------------------------------------------------
+status:
+  review: "<yellow>Under review"
+  fair: "<green>Fair"
+  unfair: "<red>Unfair"
+
+# ---------------------------------------------------------------------
+#  Menus  (placeholders are filled in by the plugin)
+# ---------------------------------------------------------------------
+gui:
+  filler: BLACK_STAINED_GLASS_PANE
+  sort: REVIEW_FIRST              # REVIEW_FIRST, MOST_REPORTS or RECENT
+  main:
+    title: "<gradient:#ff3b3b:#ffb300><bold>REPORTS</bold></gradient> <dark_gray>- <gray>Page %page%/%pages%"
+    name: "<white><bold>%player%"
+    lore:
+      - ""
+      - " <dark_gray>▪ <gray>Status: %status%"
+      - " <dark_gray>▪ <gray>Reports: <white>%count%"
+      - " <dark_gray>▪ <gray>Reported by: <white>%reporters% <gray>player(s)"
+      - " <dark_gray>▪ <gray>Last report: <white>%last_date% <gray>%last_time%"
+      - ""
+      - "<yellow><bold>CLICK <white>» See all reports"
+  detail:
+    title: "<red>Reports on <white>%player% <dark_gray>- <gray>%page%/%pages%"
+    name: "<yellow>Report <gray>#%id% <dark_gray>by <white>%reporter%"
+    lore:
+      - ""
+      - " <dark_gray>▪ <gray>Reported player: <white>%player%"
+      - " <dark_gray>▪ <gray>Date: <white>%date%"
+      - " <dark_gray>▪ <gray>Time: <white>%time%"
+      - " <dark_gray>▪ <gray>Reason: <white>%reason%"
+      - " <dark_gray>▪ <gray>Status: %status%"
+      - ""
+      - "<yellow><bold>CLICK <white>» Watch the replay"
+  buttons:
+    prev: "<yellow>« Previous page"
+    next: "<yellow>Next page »"
+    back: "<red>Back to reports"
+    show-status-buttons: true
+    allow-name: "<green><bold>MARK AS FAIR"
+    deny-name: "<red><bold>MARK AS UNFAIR"
+    allow-icon: LIME_CONCRETE
+    deny-icon: RED_CONCRETE
+
+# ---------------------------------------------------------------------
+#  Messages
+# ---------------------------------------------------------------------
+messages:
+  prefix: "<dark_gray>[<gradient:#ff3b3b:#ffb300>REPORT</gradient><dark_gray>] "
+  no-reason: "No reason given"
+  usage: "%prefix%<gray>Use <white>/report <player> [reason]"
+  usage-delete: "%prefix%<red>Use /report delete <player> [report number]"
+  usage-allow: "%prefix%<red>Use /report allow <player>"
+  usage-deny: "%prefix%<red>Use /report deny <player>"
+  no-permission: "%prefix%<red>You do not have permission."
+  player-offline: "%prefix%<red>%player% is not online."
+  self-report: "%prefix%<red>You cannot report yourself."
+  cooldown: "%prefix%<red>Wait %seconds% more second(s) before the next report."
+  pair-cooldown: "%prefix%<red>You already reported %player% a moment ago."
+  no-data: "%prefix%<red>No recording of %player% yet. Try again in a few seconds."
+  reported: "%prefix%<green>Thanks! You reported <white>%player%<green>. Staff will check it."
+  notify: "%prefix%<white>%reporter% <gray>reported <red>%player% <dark_gray>(<gray>%reason%<dark_gray>) <gray>- open <yellow>/reports"
+  status-set: "%prefix%<gray>%player% is now marked as %status%<gray>."
+  deleted: "%prefix%<green>Deleted %count% report(s) of %player%."
+  delete-none: "%prefix%<red>No report found for %player%."
+  unknown-player: "%prefix%<red>%player% has no reports."
+  reloaded: "%prefix%<green>Config, access.yml and reports reloaded."
+  replay-loading: "%prefix%<gray>Loading replay..."
+  replay-missing: "%prefix%<red>The replay file of this report is missing."
+  replay-started: "%prefix%<green>Replay #%id% of <white>%player% <gray>(%date% %time%) <green>started. Press <white>F5 <green>for 3rd person, <white>Shift <green>to fly free."
+  replay-ended: "%prefix%<gray>Replay closed."
+  no-replay: "%prefix%<red>You are not watching a replay."
+  help:
+    - "%prefix%<gold><bold>Report commands"
+    - "<yellow>/report <player> [reason] <gray>- report a player (everyone)"
+    - "<yellow>/reports <gray>- open the reports menu"
+    - "<yellow>/report allow <player> <gray>- mark as Fair"
+    - "<yellow>/report deny <player> <gray>- mark as Unfair"
+    - "<yellow>/report delete <player> [number] <gray>- delete reports"
+    - "<yellow>/report replay <pause|resume|speed|skip|restart|pov|free|focus|exit> <gray>- control a replay"
+    - "<yellow>/report reload <gray>- reload everything"
+    - "<yellow>/report help <gray>- this list"
