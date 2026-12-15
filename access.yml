@@ -1,0 +1,34 @@
+# ======================================================================
+#  access.yml  -  who can use which Report command
+#  groups  = LuckPerms group names (everyone inside that group gets the command)
+#  players = player names (only these players get the command)
+#  []      = nobody
+#  The plugin also writes here by itself: when you give a player a permission with
+#  /lp user <name> permission set report.<command> true   his name is added below.
+#  Commands: gui, replay, delete, deny, allow, help, reload, notify
+#  After editing by hand use /report reload
+# ======================================================================
+gui:
+  groups: [owner, admin]
+  players: [YTgamerHPS5286]
+replay:
+  groups: [owner, admin]
+  players: [YTgamerHPS5286]
+delete:
+  groups: []
+  players: [YTgamerHPS5286]
+deny:
+  groups: [owner, admin]
+  players: [YTgamerHPS5286]
+allow:
+  groups: [owner, admin]
+  players: [YTgamerHPS5286]
+help:
+  groups: [owner, admin]
+  players: [YTgamerHPS5286]
+reload:
+  groups: [owner]
+  players: [YTgamerHPS5286]
+notify:
+  groups: [owner, admin]
+  players: [YTgamerHPS5286]
